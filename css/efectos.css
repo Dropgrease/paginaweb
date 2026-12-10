@@ -1,0 +1,52 @@
+/* =====================================================
+   DROPGREASE · EFECTOS WOW
+   Todo lo "extra" vive aquí. Para quitar un efecto,
+   borra su bloque (y su parte en js/efectos.js).
+   ===================================================== */
+
+/* ----- 1. PANTALLA DE CARGA (logo se pinta como spray) ----- */
+#pre{position:fixed;inset:0;background:#000;z-index:500;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#pre.fuera{opacity:0;visibility:hidden}
+#pre div{width:min(70vw,380px)}
+#pre img{width:100%;mix-blend-mode:screen;clip-path:inset(0 100% 0 0);animation:spray 1.1s .1s forwards cubic-bezier(.7,0,.2,1)}
+#pre i{display:block;height:4px;background:var(--rojo);margin-top:18px;transform-origin:left;animation:carga 1.5s forwards}
+@keyframes spray{to{clip-path:inset(0 0 0 0)}}
+@keyframes carga{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* la animación del hero espera a que termine la carga */
+body:not(.listo) .hero *{animation-play-state:paused}
+
+/* ----- 2. BARRA DE PROGRESO DE SCROLL ----- */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--rojo);transform-origin:left;transform:scaleX(0);z-index:130}
+
+/* ----- 3. CURSOR PERSONALIZADO (solo computador) ----- */
+body.cc,body.cc *{cursor:none!important}
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:600;border-radius:50%}
+#cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--rojo)}
+#cur2{width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #fff;mix-blend-mode:difference;transition:width .2s,height .2s,margin .2s,background .2s}
+#cur2.grande{width:76px;height:76px;margin:-38px 0 0 -38px;background:#fff}
+#cur2.click{width:26px;height:26px;margin:-13px 0 0 -13px}
+
+/* ----- 4. HERO: PARALAJE CON EL MOUSE Y TEXTO GIGANTE DE FONDO ----- */
+.hero .wrap{position:relative;z-index:1}
+.hero::before{content:"DROPGREASE";position:absolute;left:0;top:50%;white-space:nowrap;font-family:var(--display);font-size:24vw;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);transform:translate(calc(var(--sy,0) * -.5px),-50%);pointer-events:none}
+.foto-hero{transform:rotate(2deg) translate(calc(var(--px,0) * 28px),calc(var(--py,0) * 28px));transition:transform .2s}
+.foto-hero:hover{transform:rotate(0) scale(1.03)}
+.hero-logo{transform:translate(calc(var(--px,0) * -16px),calc(var(--py,0) * -12px))}
+.hero h1 .c{transition:text-shadow .2s}
+.hero h1 .c:hover{text-shadow:6px 0 var(--rojo),-6px 0 #fff}
+
+/* ----- 5. TARJETAS 3D CON BRILLO + ENTRADA ESCALONADA ----- */
+.card{position:relative;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,border-color .25s;animation:cardIn .6s calc(var(--i,0) * 70ms) backwards}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.02)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 55%)}
+.card:hover::after{opacity:1}
+@keyframes cardIn{from{opacity:0;transform:translateY(50px) rotate(2deg)}}
+
+/* ----- 6. AÑADIR AL CARRITO: LA FOTO VUELA HASTA EL ICONO ----- */
+.vuela{position:fixed;width:60px;height:75px;background:var(--rojo) center/cover;border:2px solid #fff;z-index:700;pointer-events:none;transition:transform .75s cubic-bezier(.5,-.3,.7,.4),opacity .75s}
+#contador.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.8)}}
+
+/* ----- 7. MENÚ: SECCIÓN ACTIVA ----- */
+nav a.act::after{width:100%}
+nav a.act{color:var(--rojo)}

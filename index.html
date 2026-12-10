@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DROPGREASE | La pasión no se negocia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/efectos.css">
+</head>
+<body>
+<!-- Pantalla de carga y barra de progreso -->
+<div id="pre"><div><img src="img/logo.jpg" alt="DROPGREASE"><i></i></div></div>
+<div id="prog"></div>
+
+
+<!-- ===== HEADER ===== -->
+<header><div class="wrap">
+ <a href="#inicio" class="logo" aria-label="DROPGREASE inicio"><img class="logoimg" alt="DROPGREASE"></a>
+ <nav id="nav">
+  <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+ </nav>
+ <div class="iconos">
+  <button class="ico" id="btnBuscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
+  <button class="ico" id="btnCarrito" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span id="contador">0</span></button>
+  <button class="ico" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</div></header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio"><div class="wrap">
+ <div>
+  <img class="logoimg hero-logo" alt="DROPGREASE">
+  <h1><span>DIRECTAMENTE</span><span class="r">DESDE LA</span><span class="c">CIUDAD BONITA</span></h1>
+  <p>Buzos con actitud, para los que nunca se detienen.</p>
+  <div class="acc"><a href="#catalogo" class="btn">Explorar catálogo</a><a href="#nosotros" class="btn out">Conocer la marca</a></div>
+ </div>
+ <div class="foto-hero">
+  <!-- REEMPLAZAR: foto de modelo con buzo → img/hero.jpg -->
+  <img data-src="img/hero.jpg" data-ph="MODELO DROPGREASE" alt="Modelo usando un buzo DROPGREASE">
+  <div class="sticker">DROP 2026</div>
+ </div>
+</div></section>
+
+<div class="marquee"><div id="marq"></div></div>
+
+<!-- ===== CATÁLOGO ===== -->
+<section class="sec" id="catalogo"><div class="wrap">
+ <h2 class="titulo rev">Catálogo <span>buzos</span></h2>
+ <div class="barra">
+  <div class="cats" id="cats"></div>
+  <input type="search" id="buscar" placeholder="Buscar buzo...">
+  <select id="orden" aria-label="Ordenar">
+   <option value="">Ordenar por</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option>
+  </select>
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- ===== NOSOTROS ===== -->
+<section class="sec nos" id="nosotros"><div class="wrap">
+ <div class="rev">
+  <div class="lema">DOS MENTES.<br><em>UNA MISMA VISIÓN.</em></div>
+  <p>Detrás de DROPGREASE somos dos, los encargados de darle vida, representar y llevar esta marca a cada rincón. Nos une la pasión por la cultura urbana, la moda y una forma diferente de expresar quiénes somos.
+Más que crear ropa, buscamos construir una identidad que conecte con quienes viven la calle, rompen esquemas y no tienen miedo de destacar. Cada diseño, cada drop y cada detalle lleva parte de nuestra visión, esfuerzo y esencia.
+Somos quienes están detrás de cada idea, cada movimiento y cada paso de este proyecto. No buscamos encajar en lo que ya existe, queremos dejar nuestra propia huella.
+No somos solo una marca. Somos una visión que se viste y se lleva a la calle.</p>
+  <p class="lema" style="font-size:1.6rem;margin-top:26px">Directamente desde la <em>Ciudad Bonita</em>.</p>
+ </div>
+ <div class="mosaico rev">
+  <!-- REEMPLAZAR: fotos urbanas → img/nosotros-1.jpg, img/nosotros-2.jpg -->
+  <div><img data-src="img/nosotros-1.jpg" data-ph="CALLE" alt="Fotografía urbana"></div>
+  <div><img data-src="img/nosotros-2.jpg" data-ph="ACTITUD" alt="Detalle de estampado"></div>
+ </div>
+</div></section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contacto"><div class="wrap">
+ <div><a href="#inicio" class="logo" aria-label="DROPGREASE inicio"><img class="logoimg" alt="DROPGREASE" style="height:90px"></a><p style="color:#bbb;margin-top:10px">La pasión no se negocia.</p></div>
+ <div><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#nosotros">Nosotros</a></li></ul></div>
+ <div><h4>Contacto</h4><ul>
+  <li><a id="linkIG" href="#" target="_blank" rel="noopener">Instagram</a></li>
+  <li><a id="linkWA" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+  <li><a href="#" id="linkMail">Escríbenos</a></li></ul></div>
+</div>
+<p class="copy">© <span id="anio"></span> DROPGREASE. Todos los derechos reservados.</p></footer>
+
+<div class="fondo" id="fondo"></div>
+<div id="modal" aria-hidden="true"><div class="caja" id="caja"></div></div>
+<aside id="carrito" aria-label="Carrito">
+ <div class="ch"><h2>Tu carrito</h2><button class="ico cerrar2" id="cerrarCarrito" aria-label="Cerrar" style="font-size:1.8rem">×</button></div>
+ <div id="items"></div>
+ <div class="cf"><div class="tot"><span>Total</span><span id="total">$0</span></div>
+ <button class="btn wa" id="pedir">Pedir por WhatsApp</button></div>
+</aside>
+<div id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/efectos.js"></script>
+</body>
+</html>
